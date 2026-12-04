@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="A curated directory of AI learning resources, masterclasses, prompts and guides from Go2AI School.">
+<title>Go2AI School — AI Resource Library</title>
+<style>
+:root{--bg:#0b1020;--panel:#121a2e;--panel2:#17223a;--text:#edf2ff;--muted:#9eabc5;--line:#293653;--accent:#8b9cff;--accent2:#55d6be;--shadow:0 18px 50px #0005}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#1b2850 0,transparent 38%),var(--bg);color:var(--text);font:15px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+a{color:inherit}.wrap{width:min(1180px,calc(100% - 36px));margin:auto}
+header{padding:56px 0 34px}.eyebrow{color:var(--accent2);font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+h1{font-size:clamp(34px,6vw,62px);line-height:1.05;letter-spacing:-.045em;margin:12px 0}
+.lead{color:var(--muted);max-width:720px;font-size:17px}
+.stats{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}.stat{background:#ffffff0b;border:1px solid var(--line);border-radius:14px;padding:12px 17px;min-width:120px}.stat b{display:block;font-size:22px}.stat span{font-size:12px;color:var(--muted)}
+.toolbar{position:sticky;top:0;z-index:5;background:#0b1020eF;backdrop-filter:blur(16px);border-block:1px solid var(--line);padding:14px 0}
+.controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.search{flex:1;min-width:220px}input,select{width:100%;background:var(--panel);border:1px solid var(--line);color:var(--text);padding:12px 14px;border-radius:11px;font:inherit;outline:none}input:focus,select:focus{border-color:var(--accent)}
+select{width:auto;min-width:180px}.count{color:var(--muted);font-size:13px;margin-left:auto}
+main{padding:30px 0 70px}.intro{display:flex;justify-content:space-between;gap:20px;align-items:end;margin-bottom:18px}.intro h2{margin:0;font-size:24px}.intro p{color:var(--muted);margin:4px 0 0}
+.group{margin:34px 0}.group-head{display:flex;align-items:center;gap:12px;margin-bottom:15px}.group-head h2{font-size:19px;margin:0}.group-head .line{height:1px;background:var(--line);flex:1}.group-head small{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card{display:flex;flex-direction:column;min-height:190px;background:linear-gradient(145deg,var(--panel),#10182a);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow);transition:.2s}
+.card:hover{transform:translateY(-3px);border-color:#6678c9}.top{display:flex;justify-content:space-between;gap:10px;align-items:start}.tag{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent2);font-weight:800;background:#55d6be16;padding:5px 8px;border-radius:99px}
+.card h3{font-size:17px;line-height:1.3;margin:14px 0 7px}.card p{color:var(--muted);font-size:13px;margin:0 0 18px}.actions{margin-top:auto;display:flex;gap:9px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;border-radius:9px;padding:8px 12px;font-size:12px;font-weight:750;border:1px solid var(--line);background:#ffffff08}
+.btn.primary{background:var(--accent);color:#10162b;border-color:transparent}.btn:hover{filter:brightness(1.12)}
+.note{background:#17233b;border:1px solid #34466c;border-radius:14px;padding:16px 18px;color:#cbd6f0;margin:24px 0}.note strong{color:white}
+.empty{display:none;text-align:center;padding:50px;color:var(--muted);border:1px dashed var(--line);border-radius:15px}
+footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);font-size:12px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.wrap{width:min(100% - 24px,1180px)}header{padding-top:38px}.grid{grid-template-columns:1fr}.intro{display:block}select{flex:1;min-width:0}.count{width:100%;margin:0}}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <div class="eyebrow">Curated learning library</div>
+  <h1>Go2AI School<br><span style="color:var(--accent)">AI Resource Library</span></h1>
+  <p class="lead">A searchable collection of AI masterclasses, guides, workflows and creative resources. Explore tools for video, animation, image generation, voice, music, automation and development.</p>
+  <div class="stats">
+    <div class="stat"><b id="totalCount">0</b><span>Listed resources</span></div>
+    <div class="stat"><b>6</b><span>Resource sections</span></div>
+    <div class="stat"><b>24/7</b><span>Browse anytime</span></div>
+  </div>
+</header>
+<div class="toolbar"><div class="wrap controls">
+  <input class="search" id="search" type="search" placeholder="Search resources, tools or topics…" aria-label="Search resources">
+  <select id="category" aria-label="Filter by category"><option value="all">All categories</option></select>
+  <select id="format" aria-label="Filter by format"><option value="all">All formats</option><option>PDF</option><option>DOCX / Google Docs</option><option>TXT</option><option>Spreadsheet</option><option>JSON</option><option>Prompt / Copy</option></select>
+  <span class="count" id="resultCount" aria-live="polite"></span>
+</div></div>
+<main class="wrap">
+  <div class="intro"><div><h2>Explore the collection</h2><p>Open the original resource in a new tab.</p></div></div>
+  <div id="resourceGroups"></div>
+  <div class="empty" id="empty">No matching resources. Try another search or filter.</div>
+  <div class="note"><strong>Source and availability note:</strong> This directory is based on the resource titles and links collected from the Go2AI School pages in the preceding conversation. Links lead to external Google Drive, Google Docs or Gemini resources. Some may require sign-in or have changed permissions. The list is not independently verified as a complete archive of the live website.</div>
+</main>
+<footer><div class="wrap">Go2AI School Resource Library · Independent resource directory · External links open in a new tab.</div></footer>
+<script>
+const resources = [
+{page:"Page 1 · AI Film Making & Masterclasses",category:"AI Film Making",title:"AI Film Making — Day 7",format:"JSON",url:"https://drive.google.com/file/d/11Fqel8py--WiONFGXuwe0fTR02eOfr-2/view"},
+{page:"Page 1 · AI Film Making & Masterclasses",category:"AI Film Making",title:"AI Film Making — Day 6",format:"Gemini resource",url:"https://share.gemini.google/iZB4v0ZkuA4v"},
+{page:"Page 1 · AI Film Making & Masterclasses",category:"AI Film Making",title:"AI Film Making — Day 5",format:"Spreadsheet",url:"https://docs.google.com/spreadsheets/d/1rA7-fsEtD7u1SrRuosM9pc16PWGh-1wN/edit"},
+{page:"Page 1 · AI Film Making & Masterclasses",category:"AI Film Making",title:"AI Film Making — Day 4",format:"JSON",url:"https://drive.google.com/file/d/1Sjevey66fPGy0erW_41IbxPEa8fx9ST6/view"},
+{page:"Page 1 · AI Film Making & Masterclasses",category:"AI Film Making",title:"AI Film Making — Day 3",format:"JSON",url:"https://drive.google.com/file/d/1BbrUuCWvS0ujQYGhyeI-lxYxBtM4zIL5/view"},
+{page:"Page 1 · AI Film Making & Masterclasses",category:"AI Film Making",title:"AI Film Making — Day 2",format:"PDF",url:"https://drive.google.com/file/d/1vTXLX5OzGjksNogqUvIH1qSChWIGq32k/view"},
+{page:"Page 1 · AI Film Making & Masterclasses",category:"AI Film Making",title:"AI Film Making — Day 1",format:"PDF",url:"https://drive.google.com/file/d/1eNCl7AZOclGfpEbZFmrg2Q0ubBoD7LYV/view"},
+{page:"Page 1 · AI Film Making & Masterclasses",category:"AI Masterclasses",title:"Copy.ai Masterclass",format:"PDF",url:"https://drive.google.com/file/d/10iVqMj46KoAyPzYIFYZSlSwGpbYRcjqd/view"},
+{page:"Page 1 · AI Film Making & Masterclasses",category:"AI Masterclasses",title:"Beautiful.ai Masterclass",format:"PDF",url:"https://drive.google.com/file/d/1Id1yAyRfIUWebCi2GPXkVbWC6SfKyeP9/view"},
+{page:"Page 1 · AI Film Making & Masterclasses",category:"AI Masterclasses",title:"ChatPDF Masterclass",format:"PDF",url:"https://drive.google.com/file/d/1-MnPKfPSYuF_7U7p6PaE1WPmCw5QjoRj/view"},
+{page:"Page 2 · Animation, Writing & Productivity",category:"Animation",title:"2D Animation Workflow",format:"PDF",url:"https://drive.google.com/file/d/1vYPQctrfdRY38ub5y5wOpOVz3wFXC4qB/view"},
+{page:"Page 2 · Animation, Writing & Productivity",category:"AI Automation",title:"Zapier AI Masterclass",format:"PDF",url:"https://drive.google.com/file/d/1DKIRWstsWSKDW1H_UpsII1y6Yd9yaSfF/view"},
+{page:"Page 2 · Animation, Writing & Productivity",category:"Animation",title:"Flow Animation Master Brain",format:"TXT",url:"https://drive.google.com/file/d/1fSvZvVC0nMPNZlLE1lRldV1qbTF2uXEQ/view"},
+{page:"Page 2 · Animation, Writing & Productivity",category:"AI Marketing",title:"AdCreative AI",format:"PDF",url:"https://drive.google.com/file/d/1Lyd-5uQPAobCB4_xjiA6U2Rkebelrfo9/view"},
+{page:"Page 2 · Animation, Writing & Productivity",category:"AI Productivity",title:"Otter AI",format:"PDF",url:"https://drive.google.com/file/d/1eNt7qD9ajULanB5h9RJ8dp2eYIGQSoZ/view"},
+{page:"Page 2 · Animation, Writing & Productivity",category:"Animation",title:"Storyboard / Character Prompt Master Brain",format:"TXT",url:"https://drive.google.com/file/d/1DOk-jKcT3sbTM4DFL7f6J8dzp3zxSAji/view"},
+{page:"Page 2 · Animation, Writing & Productivity",category:"AI Writing",title:"Jasper AI",format:"PDF",url:"https://drive.google.com/file/d/1xg2lqLOp2sHzq277oR3QBnfbRCwmxDJK/view"},
+{page:"Page 2 · Animation, Writing & Productivity",category:"AI Marketing",title:"Buffer AI",format:"PDF",url:"https://drive.google.com/file/d/1mq2-oVlfl_MylEYXaK1OGTKipHaRNAn_/view"},
+{page:"Page 2 · Animation, Writing & Productivity",category:"AI Presentations",title:"Gamma AI",format:"PDF",url:"https://drive.google.com/file/d/1StNBWv8LsIPbVGv2OW_pIWub-xD5ikVo/view"},
+{page:"Page 3 · Video, Audio & Research",category:"AI Video",title:"Synthesia AI",format:"PDF",url:"https://drive.google.com/file/d/1B2s4XPE51iWEgLPPQpeVxsk1WuonRA3D/view"},
+{page:"Page 3 · Video, Audio & Research",category:"AI Assistants",title:"Grok AI",format:"PDF",url:"https://drive.google.com/file/d/1SkER9GptAPLmIf-pb_yWliKrrY0SSnoa/view"},
+{page:"Page 3 · Video, Audio & Research",category:"AI Voice & Audio",title:"Adobe Podcast AI",format:"PDF",url:"https://drive.google.com/file/d/1v4qQjvmqQdkp5IMpsVTA_4jf0dWrJmvf/view"},
+{page:"Page 3 · Video, Audio & Research",category:"AI Music",title:"Suno AI",format:"PDF",url:"https://drive.google.com/file/d/1qZHPte33BIpx5BwVt88T1Fjrrw_wsU83/view"},
+{page:"Page 3 · Video, Audio & Research",category:"AI Video",title:"Google Veo",format:"PDF",url:"https://drive.google.com/file/d/18GSrkEr4YgwL8QG_3Vgu-HPRfxKmbesw/view"},
+{page:"Page 3 · Video, Audio & Research",category:"AI Writing",title:"Grammarly AI",format:"PDF",url:"https://drive.google.com/file/d/1ifIIzW4dWvws1UKN6k6uzwX25C2dau6G/view"},
+{page:"Page 3 · Video, Audio & Research",category:"AI Research",title:"Elicit AI",format:"PDF",url:"https://drive.google.com/file/d/13YZotNJQ3lSBaP_wrn1Z5OT0O4ZOGypi/view"},
+{page:"Page 3 · Video, Audio & Research",category:"AI Voice & Audio",title:"Speechify AI",format:"PDF",url:"https://drive.google.com/file/d/1hM-AZwxOKvsfm1hMYxISBuw5nKKFgnlA/view"},
+{page:"Page 4 · AI Design & Image Generation",category:"AI App Development",title:"Lovable Masterclass",format:"PDF",url:"https://drive.google.com/file/d/1SshXL-F152XSapDIrjOn2FZUmLAYrS53/view"},
+{page:"Page 4 · AI Design & Image Generation",category:"AI Research",title:"Perplexity AI",format:"PDF",url:"https://drive.google.com/file/d/1myPF53pqSY-Fr9Kc5QMpRa5D-rPUs-Wc/view"},
+{page:"Page 4 · AI Design & Image Generation",category:"AI Image Generation",title:"Recraft AI",format:"PDF",url:"https://drive.google.com/file/d/1avXLAcJwQT2I8GCLGE5EAH0iyoW2r0M2/view"},
+{page:"Page 4 · AI Design & Image Generation",category:"AI Voice & Audio",title:"Murf AI",format:"PDF",url:"https://drive.google.com/file/d/1AFxd7nxWpu62WROcQNVzFZZloBHEv8GP/view"},
+{page:"Page 4 · AI Design & Image Generation",category:"AI Video",title:"Luma Dream Machine",format:"PDF",url:"https://drive.google.com/file/d/15YF3uxZ9Ta6hf1GaHJP6d8eUQ2VDbMsv/view"},
+{page:"Page 4 · AI Design & Image Generation",category:"AI Image Generation",title:"Freepik AI",format:"PDF",url:"https://drive.google.com/file/d/1SzLr9PazqFxhS2D2O4HNAsi17VvVFPZy/view"},
+{page:"Page 4 · AI Design & Image Generation",category:"AI Image Generation",title:"FLUX AI",format:"PDF",url:"https://drive.google.com/file/d/1Q8YIaj1iRMyd2WF_HEQoRzdTlaQr8ycY/view"},
+{page:"Page 4 · AI Design & Image Generation",category:"AI Image Generation",title:"Selfie Collage Prompt",format:"Prompt / Copy",url:"https://prompt.go2aischool.com/?g2ai_page=4"},
+{page:"Page 4 · AI Design & Image Generation",category:"AI Image Generation",title:"Cinematic Photo Prompts",format:"Prompt / Copy",url:"https://prompt.go2aischool.com/?g2ai_page=4"},
+{page:"Page 5 · AI Creative Tools",category:"AI Design",title:"Canva AI",format:"PDF",url:"https://drive.google.com/file/d/10YUt-nzt9w0o7Bkwup_qfMj4bxHd9O-O/view"},
+{page:"Page 5 · AI Creative Tools",category:"AI Image Generation",title:"Adobe Firefly",format:"PDF",url:"https://drive.google.com/file/d/1oL7NsPWUQAY98t-ygeHaj39w5FHz9QRT/view"},
+{page:"Page 5 · AI Creative Tools",category:"AI Tools Directory",title:"50 AI Tools List",format:"PDF",url:"https://drive.google.com/file/d/19x7P-E-Qc6_Th4nJu_C2YFXnFJn5ODjx/view"},
+{page:"Page 5 · AI Creative Tools",category:"AI Video",title:"Runway AI",format:"PDF",url:"https://drive.google.com/file/d/1pFusmKSsb8y77gvL-LyPRv_b_zqvSDmV/view"},
+{page:"Page 5 · AI Creative Tools",category:"AI Assistants",title:"Microsoft Copilot",format:"PDF",url:"https://drive.google.com/file/d/1kihMV4Z4ugtkJBV9x1EeJJlpXSzIPmDO/view"},
+{page:"Page 5 · AI Creative Tools",category:"AI Video",title:"Higgsfield AI",format:"PDF",url:"https://drive.google.com/file/d/1l7YNVfyk34sXlSr7uyKGzSErZ3YrwAwW/view"},
+{page:"Page 5 · AI Creative Tools",category:"AI Video",title:"HeyGen AI",format:"PDF",url:"https://drive.google.com/file/d/1nQK9yC6hU-OKR4N8orfA8HiwwhFnaqOc/view"},
+{page:"Page 5 · AI Creative Tools",category:"AI Voice & Audio",title:"ElevenLabs AI",format:"PDF",url:"https://drive.google.com/file/d/13NXVY8DsTZ49Ows_nq8pZIXNUFVROn6B/view"},
+{page:"Page 5 · AI Creative Tools",category:"AI Assistants",title:"DeepSeek AI",format:"PDF",url:"https://drive.google.com/file/d/1LXrHN2GciScpJEflsr0A72HtpDI8MwzM/view"},
+{page:"Page 5 · AI Creative Tools",category:"AI Assistants",title:"Claude AI",format:"PDF",url:"https://drive.google.com/file/d/11TVSZHPJvx_VaL9HCbPqpwuF2Bcx3-Zu/view"},
+{page:"Page 6 · Additional AI Guides",category:"AI Voice & Audio",title:"Google AI Studio Voice Generation",format:"DOCX / Google Docs",url:"https://docs.google.com/document/d/1TeWbsfu5dfDi1PFkV7Uvrk2f1EZ9bc4C/edit"},
+{page:"Page 6 · Additional AI Guides",category:"AI Assistants",title:"ChatGPT Complete Beginner Guide",format:"DOCX / Google Docs",url:"https://docs.google.com/document/d/1YAyN5wZvsrtVZZ7jRmrAXHp2-pM08iqs/edit"},
+{page:"Page 6 · Additional AI Guides",category:"AI Automation",title:"n8n Automation",format:"PDF",url:"https://drive.google.com/file/d/1VJcywGm_nHiQGsMqVe-PRU_G48tf1e7W/view"},
+{page:"Page 6 · Additional AI Guides",category:"AI Video",title:"Pika AI",format:"PDF",url:"https://drive.google.com/file/d/1P9rl1W_5OZnjQHAMCd23d2v0He6CELGd/view"},
+{page:"Page 6 · Additional AI Guides",category:"AI Productivity",title:"Notion AI",format:"PDF",url:"https://drive.google.com/file/d/1HHUFVhNGgni76EJO8dZ3v2s47VabeU8o/view"}
+];
+const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const groupsEl=document.getElementById('resourceGroups'), searchEl=document.getElementById('search'), categoryEl=document.getElementById('category'), formatEl=document.getElementById('format');
+[...new Set(resources.map(x=>x.category))].sort().forEach(c=>{const o=document.createElement('option');o.value=c;o.textContent=c;categoryEl.append(o)});
+document.getElementById('totalCount').textContent=resources.length;
+function render(){
+ const q=searchEl.value.toLowerCase().trim(), cat=categoryEl.value, fmt=formatEl.value;
+ const filtered=resources.filter(r=>(cat==='all'||r.category===cat)&&(fmt==='all'||r.format===fmt)&&[r.title,r.category,r.page,r.format].join(' ').toLowerCase().includes(q));
+ const pages=[...new Set(resources.map(r=>r.page))];
+ groupsEl.innerHTML='';
+ pages.forEach(page=>{
+  const items=filtered.filter(r=>r.page===page);if(!items.length)return;
+  const section=document.createElement('section');section.className='group';
+  section.innerHTML=`<div class="group-head"><h2>${esc(page)}</h2><div class="line"></div><small>${items.length} resources</small></div><div class="grid">${items.map(r=>`<article class="card"><div class="top"><span class="tag">${esc(r.category)}</span><span class="tag">${esc(r.format)}</span></div><h3>${esc(r.title)}</h3><p>Resource from the Go2AI School collection.</p><div class="actions"><a class="btn primary" href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">Open resource ↗</a><a class="btn" href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">Original link</a></div></article>`).join('')}</div>`;
+  groupsEl.append(section);
+ });
+ document.getElementById('resultCount').textContent=`Showing ${filtered.length} of ${resources.length}`;
+ document.getElementById('empty').style.display=filtered.length?'none':'block';
+}
+[searchEl,categoryEl,formatEl].forEach(el=>el.addEventListener('input',render));render();
+</script>
+</body>
+</html>
